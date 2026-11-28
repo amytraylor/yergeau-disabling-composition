@@ -1,0 +1,91 @@
+@charset "UTF-8";
+/* CSS Document */
+
+body {
+background-color: #ffffff;
+background-repeat: repeat;
+font-family:Arial, Helvetica, sans-serif;
+font-size:14px;
+margin-top: 0px;
+margin-left: 25px;
+}
+
+h1{
+font-size: 60px;
+color: #343434;
+font-family: Arial, Helvetica, sans-serif;
+font-weight: bold;
+line-height: 20px;
+}
+
+h2 {
+font-size: 25px;
+font-family: cambria, times, georgia, serif;
+font-weight: bold;
+line-height: 10px;
+}
+
+h3 {
+font-size: 14px;
+font-family: Arial, Helvetica, sans-serif;
+color: #343434;
+line-height: 8px;
+font-variant: small-caps;
+padding-top: 40px;
+}
+
+#title {
+color: #221111;
+width: 750px;
+height: auto;
+padding: 10px;
+margin-left: 20px;
+margin-top: 60px;
+float: left;
+}
+
+#subtitle {
+background-color: #3399CC;
+color: #FFFFFF;
+float: left;
+padding-top: 15px;
+padding-right: 15px;
+margin-left:24px;
+width: 750px;
+height: 30px;
+font-size: 18px;
+font-weight: 900;
+font-family: cambria, "Times New Roman", Times, serif;
+}
+
+#navigation {
+float: left;
+margin: 24px;
+width: 750px;
+padding: 10px;
+background-color: #ffffff;
+}
+
+#access {
+float: left;
+top-margin: 45px;
+width: 750px;
+}
+
+#inside {
+display: table-cell;
+vertical-align: middle;
+width: 730px;
+color: #343434;
+font-size: 12px;
+padding: 10px;
+background-color:#CCFFFF;
+border: 1px dotted #343434;
+}
+
+a {text-decoration:none; color: #3399CC;
+}
+
+a:hover {COLOR: #880000; 
+
+	text-decoration: none; } 

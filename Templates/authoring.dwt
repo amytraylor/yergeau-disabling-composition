@@ -1,0 +1,95 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<!-- TemplateBeginEditable name="doctitle" -->
+<title>autism 2.0</title>
+<!-- TemplateEndEditable -->
+<script language="javascript">AC_FL_RunContent = 0;</script>
+<script src="AC_RunActiveContent.js" language="javascript"></script>
+<link href="../node4/css/style.css" rel="stylesheet" type="text/css" />
+<!-- TemplateBeginEditable name="head" --><!-- TemplateEndEditable -->
+<script type="text/javascript">
+<!--
+function MM_swapImgRestore() { //v3.0
+  var i,x,a=document.MM_sr; for(i=0;a&&i<a.length&&(x=a[i])&&x.oSrc;i++) x.src=x.oSrc;
+}
+function MM_preloadImages() { //v3.0
+  var d=document; if(d.images){ if(!d.MM_p) d.MM_p=new Array();
+    var i,j=d.MM_p.length,a=MM_preloadImages.arguments; for(i=0; i<a.length; i++)
+    if (a[i].indexOf("#")!=0){ d.MM_p[j]=new Image; d.MM_p[j++].src=a[i];}}
+}
+
+function MM_findObj(n, d) { //v4.01
+  var p,i,x;  if(!d) d=document; if((p=n.indexOf("?"))>0&&parent.frames.length) {
+    d=parent.frames[n.substring(p+1)].document; n=n.substring(0,p);}
+  if(!(x=d[n])&&d.all) x=d.all[n]; for (i=0;!x&&i<d.forms.length;i++) x=d.forms[i][n];
+  for(i=0;!x&&d.layers&&i<d.layers.length;i++) x=MM_findObj(n,d.layers[i].document);
+  if(!x && d.getElementById) x=d.getElementById(n); return x;
+}
+
+function MM_swapImage() { //v3.0
+  var i,j=0,x,a=MM_swapImage.arguments; document.MM_sr=new Array; for(i=0;i<(a.length-2);i+=3)
+   if ((x=MM_findObj(a[i]))!=null){document.MM_sr[j++]=x; if(!x.oSrc) x.oSrc=x.src; x.src=a[i+2];}
+}
+//-->
+</script>
+</head>
+
+<body onload="MM_preloadImages('../node4/images/previous-hov.jpg','../node4/images/next-hov.jpg')">
+
+<div id="navbarwrapper">
+  <div id="navbar">
+      <ul class="nav">
+        <li class="nav"><a href="../node4/index.html" class="subtitle">node 4</a> <span class="subtitle">|</span></span></li>
+        <li class="nav"><a href="../node4/pages/entry.html" class="navtext">entry</a> </li>
+        <li class="nav"><a href="../node4/pages/nd/index.html" class="navtext">neurodiversity</a> </li>
+        <li class="nav_on"><a href="../node4/pages/authoring/index.html" class="navtext_on">authoring</a></li>
+        <li class="nav"><a href="../node4/pages/arhetorical/index.html" class="navtext">(a)rhetorical </a></li>
+        <li class="nav"><a href="../node4/pages/questions.html" class="navtext">questions</a></li>
+        <li class="nav"><a href="../interchapter/Site_2/___autism_2.0.html" class="navtext">interchapter</a></li>
+      </ul>
+  </div>
+         <div id="sidebar"><!-- TemplateBeginEditable name="EditRegion7" -->
+           <ul class="nav">
+             <li class="nav"><a href="../node4/pages/authoring/diagnosis.html" class="sidebar">diagnosis</a></li>
+             <li class="nav"><a href="#" class="sidebar">theory of mind</a></li>
+             <li class="nav"><a href="ethos.html" class="sidebar">ethos</a></li>
+           </ul>
+         <!-- TemplateEndEditable --></div>
+
+</div>
+
+<div id="silverbox">
+  <div id="title">
+    <h1>Autism 2.0</h1>
+    <span class="subtitle">authoring autism, authoring audience</span></div>
+    
+  <div id="imgbox"><!-- TemplateBeginEditable name="EditRegion4" --><strong>Neurodiversity</strong>,<em> noun.</em> /ˌn(y)o͝orō'diˈvərsitē/<br/>
+The idea that neurological difference is something to be valued and respected.<!-- TemplateEndEditable --></div>
+    
+  <div id="maintext"><!-- TemplateBeginEditable name="EditRegion3" -->text!<!-- TemplateEndEditable -->    
+
+<div id="previous"><!-- TemplateBeginEditable name="EditRegion5" --><a href="#" onmouseout="MM_swapImgRestore()" onmouseover="MM_swapImage('previous','','../node4/images/previous-hov.jpg',1)"><img src="../node4/images/previous.jpg" alt="previous page" name="previous" width="87" height="26" border="0" id="previous2" /></a><!-- TemplateEndEditable --></div>
+<div id="next"><!-- TemplateBeginEditable name="EditRegion6" --><a href="#" onmouseout="MM_swapImgRestore()" onmouseover="MM_swapImage('next','','../node4/images/next-hov.jpg',1)"><img src="../node4/images/next.jpg" alt="next page" name="next" width="51" height="26" border="0" id="next2" /></a><!-- TemplateEndEditable --></div>
+<div id="breathing"></div>
+  </div>
+  
+   <div id="footer">
+  <div align="center">
+    <ul class="footer1">
+      <li class="footer1"><a href="../index.html" class="footer">dissertation home</a></li>
+      <li class="footer1"><a href="../node1/index.html" class="footer">node 1</a></li>
+      <li class="footer1"><a href="../node2/index.html" class="footer">node 2</a></li>
+      <li class="footer1"><a href="../node3/index.html" class="footer">node 3</a></li>
+      <li class="footer1"><a href="../node4/index.html" class="footer"><strong>node 4</strong></a></li>
+      <li class="footer1"><a href="../node5/index.html" class="footer">node 5</a></li>
+      <li class="footer1"></li>
+    </ul>
+    </div>
+</div> 
+  
+</div>
+
+</body>
+</html>

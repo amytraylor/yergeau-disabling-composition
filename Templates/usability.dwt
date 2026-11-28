@@ -1,0 +1,129 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>node 3 // audience, usability, &amp; accessibility</title>
+<link href="../node3/css/style.css" type="text/css" rel="stylesheet" /></head>
+<script language="javascript" type="text/javascript"> 
+function toggle() {
+	var ele = document.getElementById("toggleText");
+	var text = document.getElementById("displayText");
+	if(ele.style.display == "block") {
+    		ele.style.display = "none";
+		text.innerHTML = "display text";
+  	}
+	else {
+		ele.style.display = "block";
+		text.innerHTML = "hide text";
+	}
+}
+</script>
+
+<script language="javascript" type="text/javascript"> 
+function toggle2() {
+	var ele = document.getElementById("toggleText2");
+	var text = document.getElementById("displayText2");
+	if(ele.style.display == "block") {
+    		ele.style.display = "none";
+		text.innerHTML = "display text";
+  	}
+	else {
+		ele.style.display = "block";
+		text.innerHTML = "hide text";
+	}
+}
+</script>
+
+<script language="javascript" type="text/javascript"> 
+function toggle3() {
+	var ele = document.getElementById("toggleText3");
+	var text = document.getElementById("displayText3");
+	if(ele.style.display == "block") {
+    		ele.style.display = "none";
+		text.innerHTML = "Authoring autism";
+  	}
+	else {
+		ele.style.display = "block";
+		text.innerHTML = "Authoring autism";
+	}
+}
+</script>
+
+<style type="text/css">
+   /* This CSS is just for presentational purposes. */
+
+   /* This CSS is used for the Show/Hide functionality. */
+   .more {
+      display: none;
+      border-top: 1px solid #666;
+      border-bottom: 1px solid #666; }
+   .more2 {
+      display: none;
+      border-top: 1px solid #666;
+      border-bottom: 1px solid #666; }
+   a.showLink, a.hideLink {
+      text-decoration: none;
+      color: #CC0000;
+      padding-left: 8px;
+      background: transparent url(../images/down.gif) no-repeat left; }
+   a.hideLink {
+      background: transparent url(../images/up.gif) no-repear left;}
+   a.showLink:hover, a.hideLink:hover {
+      border-bottom: 1px dotted #AAAAAA; }
+</style>
+<body>
+
+<div id="header"><a href="../node3/index.html"><img src="../node3/images/title.jpg" alt="Audience, Usability, Accessibility" width="751" height="82" border="0" /></a></div>
+
+<div id="node3"><img src="../node3/images/node3.jpg" alt="node 3" /></div>
+
+<div id="redboxwrapper">
+<div id="redboxtext">
+	  <p><a href="../node3/usability/cognition.html" class="redbox_link">cognition</a></p>
+	  <p><a href="../node3/usability/norming.html" class="redbox_link">norming</a></p>
+	  <p><a href="../node3/usability/discuss.html" class="redbox_link">discussion</a></p>
+    <p><a href="../node3/usability/rehab.html" class="redbox_link">a rehabilitative profession</a></p>
+	  <p><a href="../node3/usability/retro.html" class="redbox_link">retrofitting 101</a></p>
+  </div>
+</div>
+
+<div id="main_image"><!-- TemplateBeginEditable name="EditRegion2" --><!-- TemplateEndEditable --></div>
+
+<div id="navtext">  
+  <div align="center">Navigation</div>
+</div>
+<div id="navlinks">
+  <table border="0" cellspacing="0" cellpadding="10">
+    <tr>
+      <td valign="top" class="highlight"><a href="../node3/index.html" class="nav">abstract</a></td>
+      <td valign="top" class="highlight"><a href="../node3/cda/index.html" class="nav">CDA</a></td>
+      <td valign="top" class="highlight"><a href="../node3/usability/index.html" class="nav">USABILITY</a></td>
+      <td valign="top" class="highlight"><a href="#" class="nav"><a href="../node3/accessibility/index.html" class="nav">accessibility</a></td>
+    </tr>
+  </table>
+</div>
+
+<div id="maintext"><!-- TemplateBeginEditable name="EditRegion1" -->EditRegion1<!-- TemplateEndEditable -->
+<div id="footer">
+  <div align="center">
+    <ul class="footer1">
+      <li class="footer1"><a href="../index.html" target="_blank" class="footer">dissertation home</a></li>
+      <li class="footer1"><a href="../node1/index.html" target="_blank" class="footer">node 1</a></li>
+      <li class="footer1"><a href="../node2/index.html" target="_blank" class="footer">node 2</a></li>
+      <li class="footer1"><a href="../node3/index.html" class="footer">node 3</a></li>
+      <li class="footer1"><a href="../node4/index.html" target="_blank" class="footer">node 4</a></li>
+      <li class="footer1"><a href="../node5/index.html" class="footer">node 5</a></li>
+    </ul>
+    </div>
+</div>    
+
+<div id="previous"><!-- TemplateBeginEditable name="EditRegion3" --><img src="../node3/images/prev.jpg" alt="previous page" /><!-- TemplateEndEditable --></div>
+
+<div id="next"><!-- TemplateBeginEditable name="EditRegion4" --><img src="../node3/images/next.jpg" alt="next page" /><!-- TemplateEndEditable --></div>
+
+<div id="breathing"></div>
+
+</div>
+
+</body>
+</html>

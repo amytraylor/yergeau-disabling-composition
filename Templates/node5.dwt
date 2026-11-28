@@ -1,0 +1,110 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<!-- TemplateBeginEditable name="doctitle" -->
+<title>node 5</title>
+<!-- TemplateEndEditable -->
+<link href="../node5/css/style.css" rel="stylesheet" type="text/css" />
+<!-- TemplateBeginEditable name="head" --><!-- TemplateEndEditable -->
+<script type="text/javascript">
+<!--
+function MM_swapImgRestore() { //v3.0
+  var i,x,a=document.MM_sr; for(i=0;a&&i<a.length&&(x=a[i])&&x.oSrc;i++) x.src=x.oSrc;
+}
+function MM_preloadImages() { //v3.0
+  var d=document; if(d.images){ if(!d.MM_p) d.MM_p=new Array();
+    var i,j=d.MM_p.length,a=MM_preloadImages.arguments; for(i=0; i<a.length; i++)
+    if (a[i].indexOf("#")!=0){ d.MM_p[j]=new Image; d.MM_p[j++].src=a[i];}}
+}
+
+function MM_findObj(n, d) { //v4.01
+  var p,i,x;  if(!d) d=document; if((p=n.indexOf("?"))>0&&parent.frames.length) {
+    d=parent.frames[n.substring(p+1)].document; n=n.substring(0,p);}
+  if(!(x=d[n])&&d.all) x=d.all[n]; for (i=0;!x&&i<d.forms.length;i++) x=d.forms[i][n];
+  for(i=0;!x&&d.layers&&i<d.layers.length;i++) x=MM_findObj(n,d.layers[i].document);
+  if(!x && d.getElementById) x=d.getElementById(n); return x;
+}
+
+function MM_swapImage() { //v3.0
+  var i,j=0,x,a=MM_swapImage.arguments; document.MM_sr=new Array; for(i=0;i<(a.length-2);i+=3)
+   if ((x=MM_findObj(a[i]))!=null){document.MM_sr[j++]=x; if(!x.oSrc) x.oSrc=x.src; x.src=a[i+2];}
+}
+//-->
+</script>
+</head>
+
+<body onload="MM_preloadImages('../node4/images/previous-hov.jpg','../node4/images/next-hov.jpg')">
+
+<div id="wrapper">
+
+	<div id="navlinks">
+	  <ul class="nav">
+	    <li class="nav"><a href="../index.html" class="navlink">dissertation home</a></li>
+        <li class="nav"><a href="../node1/index.html" class="navlink">node 1</a></li>
+	    <li class="nav"><a href="../node2/index.html" class="navlink">node 2</a></li>
+	    <li class="nav"><a href="../node3/index.html" class="navlink">node 3</a></li>
+	    <li class="nav"><a href="../node4/index.html" class="navlink">node 4</a></li>
+	    <li class="nav"><strong><a href="../node5/index.html" class="navlink">node 5</a></strong></li>
+	  </ul>
+  </div>
+    
+    <div id="title"><span class="subtitle">node 5</span>  <br />
+      <span class="title">disabling composition</span></div>
+    
+  <div id="beige_box1">&nbsp;<!-- TemplateBeginEditable name="EditRegion6" -->
+    <div align="center">
+      <ul class="lowernav">
+        <li class="lowernav"><a href="../node5/index.html" class="lowernavlink">beginnings</a></li>
+        <li class="lowernav"><a href="../node5/pages/shiny.html" class="lowernavlink">shininess</a></li>
+        <li class="lowernav"><a href="../node5/pages/design.html" class="lowernavlink">universal design</a></li>
+        <li class="lowernav"><a href="../node5/pages/classroom.html" class="lowernavlink">classroom</a></li>
+        <li class="lowernav"><a href="../node5/pages/prof.html" class="lowernavlink">profession</a></li>
+        <li class="lowernav"><a href="../node5/pages/rehab.html" class="lowernavlink">rehab</a></li>
+        <li class="lowernav"><a href="../node5/pages/schol.html" class="lowernavlink">scholarly activism</a></li>
+      </ul>
+    </div>
+  <!-- TemplateEndEditable --></div>
+    
+  <div id="whitespace"></div>
+    
+    <div id="blue_box"><!-- TemplateBeginEditable name="EditRegion11" -->
+      <div id="blue_inside">
+        <h3>Abstract</h3>
+        <p>In this node, I offer some pragmatic suggestions for disabling composition -- in the classroom and in the profession.</p>
+      </div>
+    <!-- TemplateEndEditable --></div>
+  <div id="img1"><!-- TemplateBeginEditable name="EditRegion2" --><img src="../node5/images/chairs.jpg" alt="A row of wooden desks in an empty classroom" /><!-- TemplateEndEditable --></div>
+    
+  <div id="green_box">&nbsp;</div>
+    
+    <div id="img2"><!-- TemplateBeginEditable name="EditRegion3" --><img src="../node5/images/books.jpg" alt="Book stacks in the library" /><!-- TemplateEndEditable --></div>
+    
+  <div id="whitespace2"></div>
+    
+    <div id="beige_box2">
+      <h1><!-- TemplateBeginEditable name="EditRegion4" -->My own shininess<!-- TemplateEndEditable --></h1>
+  </div>
+    
+    <div id="maintext"><!-- TemplateBeginEditable name="EditRegion5" -->
+      <p>Multimodality: In some ways, I think I fail here — this, despite my efforts, is still a text-heavy diss. In a lot of ways, it falls short of the questioning I posed in my first node about text being so… valued… in the academy. I’m arguing that intellectual doesn’t have to = textual. And yet, I’m still largely textual in this exercise. Some of this has to do with degree requirements. I mean… I need to graduate. As much as I don’t want to be, I am complicit in this whole “text is the way” thing.</p>
+      <p>However, this dissertation falls short. And that’s inevitable. There’s no such thing as a universally designed text. There’s no such thing as a text that meets everyone’s needs. This dissertation will be inaccessible to somebody somewhere. The day that I claim to have designed universally is the day that I need to find a new job.</p>
+      <p>What’s important, however, is engaging UD as a process, as a heuristic that aims to include all manners of human bodies. What’s important is recognizing and centralizing disability. What’s important is taking disability, and disabled people, seriously.</p>
+    <!-- TemplateEndEditable -->
+    
+        <div id="previous"><!-- TemplateBeginEditable name="EditRegion9" --><a href="#" onmouseout="MM_swapImgRestore()" onmouseover="MM_swapImage('previous','','../node4/images/previous-hov.jpg',1)"><img src="../node4/images/previous.jpg" alt="previous page" name="previous" width="87" height="26" border="0" id="previous2" /></a><!-- TemplateEndEditable --></div>
+    
+<div id="next"><!-- TemplateBeginEditable name="EditRegion10" --><a href="#" onmouseout="MM_swapImgRestore()" onmouseover="MM_swapImage('next','','../node4/images/next-hov.jpg',1)"><img src="../node4/images/next.jpg" alt="next page" name="next" width="51" height="26" border="0" id="next2" /></a><!-- TemplateEndEditable --></div>
+<div id="breathing"></div>
+    
+    </div>
+    
+    
+  <div id="whitespace2"></div>
+
+
+</div>
+
+
+</body>
+</html>

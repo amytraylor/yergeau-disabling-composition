@@ -1,0 +1,54 @@
+@charset "UTF-8";
+/* CSS Document */
+
+body {
+background-color: #000000;
+font-family: Tahoma, Verdana, Arial, Helvetica, sans-serif;
+font-size: 14px;
+color: #000000;
+margin: 0px;
+}
+
+#wrapper {
+position: absolute;
+top: 0px;
+left: 0px;
+margin: 0px;
+width: 100%;
+background-color: #343434;
+height: 450px;
+overflow: visible;
+}
+
+#imgbox {
+position: relative;
+display: table-cell;
+vertical-align: middle;
+text-align: center;
+width: 400px;
+height: 450px;
+margin-left: 40px;
+}
+
+#maintext {
+float: right;
+margin: 0px;
+background-color: #ffffff;
+padding: 50px;
+height: 500px;
+width: 600px;
+overflow: auto;
+}
+
+#title {
+position: relative;
+top: 15px;
+left: 45px;
+width: 700px;
+}
+
+h1 {
+font-family: futura, tahoma, Arial, Helvetica, sans-serif;
+font-size: 36px;
+color: #ffffff;
+}

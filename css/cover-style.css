@@ -1,0 +1,117 @@
+@charset "UTF-8";
+/* CSS Document */
+
+body {
+background-color: #ffffff;
+background-image: url(../images/corkboard.jpg);
+background-repeat: repeat;
+font-family:Arial, Helvetica, sans-serif;
+font-size:14px;
+margin-top: 0px;
+margin-left: 25px;
+}
+
+h1{
+font-size:18px;
+color: #343434;
+font-family: Georgia, "Times New Roman", Times, serif;
+font-weight: bold;
+}
+
+h2 {
+font-size: 15px;
+font-family: cambria, times, georgia, serif;
+font-weight: bold;
+line-height: 30px;
+}
+
+h3 {
+font-size: 14px;
+font-family:  cambria, times, georgia, serif;
+color: #000099;
+font-style: italic;
+font-weight: normal;
+padding-left: 170px;
+padding-right: 170px;
+}
+
+#title {
+color: #221111;
+width: 900px;
+height: auto;
+padding: 0px;
+margin-left: 20px;
+margin-top: 0px;
+float: left;
+}
+
+#subtitle {
+background-color: #343434;
+color: #FFFFFF;
+float: left;
+padding-top: 15px;
+padding-right: 15px;
+padding-left: 15px;
+margin-left:24px;
+width: 866px;
+height: 30px;
+}
+
+
+#navigation {
+position: absolute;
+top: 450px;
+left: 125px;
+margin-top: 24px;
+}
+
+
+#screen {
+position: absolute;
+top: 495px;
+margin-top:24px;
+margin-left:40px;
+margin-bottom: 24px;
+}
+
+#newboxes1 {
+position: absolute;
+top: 495px;
+left: 325px;
+margin-top: 24px;
+margin-left: 24px;
+margin-bottom: 25px;
+width: 565px;
+background-color: #F0F7FE;
+padding: 10px;
+border: 1px solid #000000;
+font-family:Arial, Helvetica, sans-serif;
+font-size:14px;
+}
+
+#space {
+position: absolute;
+top: 875px;
+}
+
+a.showLink, a.hideLink {
+	text-decoration: none;
+	color: #36f;
+	padding-left: 8px;
+	background: transparent url('../images/down.gif') no-repeat left; }
+a.hideLink {
+	background: transparent url('../images/up.gif') no-repeat left; }
+a.sideLink {
+		background: transparent url('../images/side.gif') no-repeat right; padding-right: 20px;}
+a.showLink:hover, a.hideLink:hover, a.sideLink:hover {
+	border-bottom: 1px dotted #36f; }
+
+a:link {text-decoration:none; color: #FF0000;}
+
+a:visited {text-decoration:none; color: #FF0000;}
+
+a:active {text-decoration:underline; color: #777700;}
+
+A:hover {COLOR: #880000; 
+
+	text-decoration: none; } 

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tt xml:lang="en" xmlns="http://www.w3.org/2006/04/ttaf1"  xmlns:tts="http://www.w3.org/2006/04/ttaf1#styling">
+      <head>
+          <styling>
+              <style id="1" style="2" tts:backgroundColor="black"  tts:fontFamily="Arial" tts:fontSize="15" tts:color="white" tts:textAlign="center" tts:fontStyle="Plain" />
+          </styling>
+      </head>
+      <body>
+<div xml:lang="en">
+  <p begin="0:00:00.000" end="0:00:05.240" style="1">&gt;&gt; MAN&#039;S VOICE: This man is an author.</p>
+  <p begin="0:00:05.240" end="0:00:07.580" style="1">This man is an author.</p>
+  <p begin="0:00:07.580" end="0:00:09.880" style="1">This man is an author.</p>
+  <p begin="0:00:09.880" end="0:00:12.280" style="1">This man is an author.</p>
+  <p begin="0:00:12.280" end="0:00:14.619" style="1">This man is an author.</p>
+  <p begin="0:00:14.619" end="0:00:16.900" style="1">This man is an author.</p>
+  <p begin="0:00:16.900" end="0:00:18.740" style="1">He writes stories.</p>
+  <p begin="0:00:18.740" end="0:00:20.570" style="1">He writes stories.</p>
+  <p begin="0:00:20.570" end="0:00:22.410" style="1">He writes stories.</p>
+  <p begin="0:00:22.410" end="0:00:24.180" style="1">He writes stories.</p>
+  <p begin="0:00:24.180" end="0:00:26.070" style="1">He writes stories.</p>
+  <p begin="0:00:26.070" end="0:00:27.880" style="1">He writes stories.</p>
+  <p begin="0:00:27.880" end="0:00:29.900" style="1">He writes stories.</p>
+  <p begin="0:00:29.900" end="0:00:32.000" style="1">He thinks many people will like to read it.</p>
+  <p begin="0:00:32.000" end="0:00:34.860" style="1">&gt;&gt; TEACHER: You liked it.</p>
+  <p begin="0:00:34.860" end="0:00:36.659" style="1">You liked it.</p>
+  <p begin="0:00:36.659" end="0:00:37.250" style="1">You liked it.</p>
+  <p begin="0:00:37.250" end="0:00:40.309" style="1">&gt;&gt; MAN&#039;S VOICE: He thinks many people will<br />like to read it.</p>
+  <p begin="0:00:40.309" end="0:00:41.929" style="1">&gt;&gt; TEACHER&#039;S VOICE: You liked it.</p>
+  <p begin="0:00:41.929" end="0:00:46.789" style="1">MAN&#039;S VOICE: Let&#039;s see how the book is made.</p>
+  <p begin="0:00:46.789" end="0:00:48.609" style="1">Let&#039;s see how the book is made.</p>
+  <p begin="0:00:48.609" end="0:00:51.269" style="1">&gt;&gt; TEAHCER&#039;S VOICE: You liked it.</p>
+  <p begin="0:00:51.269" end="0:00:54.530" style="1">Psychologically, we classify that sort of<br />response with</p>
+  <p begin="0:00:54.530" end="0:00:58.420" style="1">what we call &quot;the basic emotion of love.&quot;</p>
+  <p begin="0:00:58.420" end="0:01:00.219" style="1">You liked it.</p>
+  <p begin="0:01:00.219" end="0:01:02.019" style="1">You liked it.</p>
+  <p begin="0:01:02.019" end="0:01:02.620" style="1">You liked it.</p>
+  <p begin="0:01:02.620" end="0:01:05.400" style="1">GIRL: (laughs) I didn&#039;t want to be afraid.</p>
+</div>
+</body>
+</tt>

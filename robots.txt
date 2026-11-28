@@ -1,0 +1,11 @@
+# This is a copy of someone else's doctoral dissertation, put online so a
+# class can read it. It is not meant to be indexed, crawled, archived or
+# mirrored. Please do not.
+#
+# The work is M. Remi Yergeau, "Disabling Composition: Toward a 21st-Century,
+# Synaesthetic Theory of Writing", Ohio State University, 2011, deposited at
+# OhioLINK as accession osu1306418814 and available from the OhioLINK ETD
+# Center, which is the copy to cite and to link to.
+
+User-agent: *
+Disallow: /

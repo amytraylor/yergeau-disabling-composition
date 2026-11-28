@@ -1,0 +1,47 @@
+@charset "UTF-8";
+/* CSS Document */
+
+body {
+  color : #000000;
+  background : #ffffff;
+  font-family : "Times New Roman", Times, serif;
+  font-size: 14px;
+  line-height: 24px;
+}
+
+a {
+  text-decoration : underline;
+  color : #0000ff;
+}
+
+#maintext {
+position: relative;
+}
+
+#navtext, #navlinks, #main_image, #node3, 
+#redboxwrapper, #redboxtext, #footer, #footer1, #breathing,
+#next, #previous {
+  display: none;
+} 
+
+.frame { 
+	padding: 5px; 
+	border: 1px solid #aaa; 
+	} 
+
+.caption {
+	line-hegight: 6px;
+	font-size: 13px;
+	color: #343434;
+	}
+
+.align-right { 
+	float:right; 
+	margin: 5px 0 5px -105px;
+}
+
+.align-left { 
+	float:left; 
+	margin: 5px -65px 0px 0; 
+	left: -80px;
+}

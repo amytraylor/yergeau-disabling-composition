@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tt xml:lang="en" xmlns="http://www.w3.org/2006/04/ttaf1"  xmlns:tts="http://www.w3.org/2006/04/ttaf1#styling">
+      <head>
+          <styling>
+              <style id="1" style="2" tts:backgroundColor="black"  tts:fontFamily="Arial" tts:fontSize="17" tts:color="white" tts:textAlign="center" tts:fontStyle="Plain" />
+          </styling>
+      </head>
+      <body>
+           <div xml:lang="en">
+              <p begin = "00:00:00.37" dur="06.01" style="1">[SLOW, SYNTH MUSIC]</p>
+          </div> 
+      </body>
+ </tt>

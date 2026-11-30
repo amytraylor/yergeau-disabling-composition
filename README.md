@@ -53,6 +53,7 @@ rhizomatically". Three things had stopped working.
 | Added one navigation item pointing at it | the 7 node 5 pages |
 | Added a link to node 1's own site map, which nothing linked to | the 23 node 1 pages with a footer row |
 | Added a one-line navigation bar to the top of every page | **112 pages** |
+| Shrank an empty 256-pixel banner to 40 | the **15 node 2 pages** |
 | Added this README | |
 
 **Nothing else is touched.** No text was edited, no page was reorganised, no link other than those
@@ -87,7 +88,7 @@ Axiology, Design. Node 5's menu appears on six of its seven pages without "profe
 "composing". The file states each and settles none.
 
 The bar is one self-contained block inserted immediately after each page's `<body>` tag, holding its
-own styles and nothing shared, so no stylesheet of Yergeau's is edited or overridden and the pages
+own styles and nothing shared, so no stylesheet of Yergeau's is edited and the pages
 still work opened straight from disk. Cut that block out and all 112 pages are byte-for-byte the
 file that was deposited. The block is pure ASCII, which matters because the deposit mixes
 character encodings and nothing here re-encodes a page.
@@ -104,6 +105,33 @@ loses about 90 pixels at the top of the page.
 rather than adding a second one, and it refuses to run if any page `nodepages.py` lists is
 missing, listed twice or filed under the wrong node, or if a page turns up in a node that is
 neither in that file nor one of the eight known orphans.
+
+### The empty banner on node 2
+
+Node 2 is not an iWeb site like the other nodes. It is a saved WordPress site, running a theme
+called nanoplex, and its theme gives every one of its 15 pages a 256-pixel banner across the top.
+The only thing in that banner is a background image, and the image is not in the deposit: the
+stylesheet asks for it at `http://aspierhetor.com/dissertation/node2/wp-content/themes/nanoplex/
+images/default_header.png`, the author's own 2011 host, which no longer answers. What is left is
+256 pixels of flat blue-grey above every page of the node, and the page's first line of text
+starting 409 pixels down.
+
+Two declarations in the inserted block bring that strip down to 40 pixels, the height of the menu
+that sits at its foot:
+
+```css
+header .head_banner{height:40px}
+header .head_banner #headerimg{height:0}
+```
+
+Nothing is hidden by this, because there is nothing else in the block: his menu, his colour and
+his border stay as they are, and the text now begins 193 pixels down. It is the only place where
+this edition overrides a rule of Yergeau's rather than leaving his stylesheets alone, and it is
+done from the inserted block, so his files are still untouched and cutting the block out restores
+the 256 pixels. The 97 pages outside node 2 do not carry these two lines at all.
+
+The image itself may survive in a web archive. Recovering it and pointing the stylesheet at a
+local copy would be the better repair, and would make this override unnecessary.
 
 ### How the videos were matched to their players
 
@@ -125,6 +153,13 @@ file of record.
 `node2/pages/cover.html` embedded `synaesthesia-intro.swf`, which is a Flash animation with no
 video track, so there is nothing to convert. That page now carries a visible note where the
 animation stood. The `.swf` is still in the repository.
+
+Node 2 still carries 31 anchors pointing at `http://aspierhetor.com/dissertation/node2/...`, the
+author's own 2011 host, which is gone. Most are WordPress permalinks on the page's own title, so
+following one from a working copy of the node lands on the page you are already reading. They are
+left as they are: unlike the three links to the author's Mac, which had an obvious local target,
+each of these would have to be matched to a file in the deposit by hand, and a wrong match would
+put words of his under the wrong heading.
 
 `node2/pages/positionality_files/` holds a saved copy of a YouTube page from 2011. It was a saved
 web page even in the original deposit, and it does not play.

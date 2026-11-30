@@ -8,6 +8,10 @@
 # Yergeau's own name for each node is kept as the link's title attribute rather
 # than printed, so the bar costs the page a single line.
 #
+# On node 2's 15 saved WordPress pages the block carries two extra
+# declarations, which shrink a 256-pixel banner that is empty because the image
+# it held is on a host that no longer exists. See WP_CSS below.
+#
 # nodepages.py is still read, but only to check the folder: it holds the
 # contents of each node in Yergeau's order, and the build refuses to run if a
 # page it lists is missing, listed twice or filed under another node, or if a
@@ -79,6 +83,17 @@ html body{padding-top:HHpx}
 """
 CSS = "".join(line.strip() for line in CSS.strip().splitlines()).replace("HHpx", str(H) + "px")
 
+# Node 2's 15 pages are a saved WordPress site. Its theme gives every page a
+# 256-pixel banner whose only content is a background image held on the
+# author's own 2011 host, aspierhetor.com, which is gone; the deposit does not
+# carry a copy. What is left is 256 pixels of flat colour above every page.
+# These two declarations shrink the empty strip to the height of the menu that
+# sits at its foot. His menu, his colour, his border; nothing of his is edited,
+# and nothing in that block is hidden, because nothing else is in it.
+# nav.primary and a.homelink take height:inherit from it and follow by
+# themselves, and div.menu is anchored bottom:0, so it rides up with them.
+WP_CSS = "header .head_banner{height:40px}header .head_banner #headerimg{height:0}"
+
 JS = """
 (function(){var n=document.getElementById('vwe-nav');if(!n){return;}
 function fit(){var h=n.offsetHeight,c=document.body.children,i,el,cs,b;
@@ -107,7 +122,7 @@ def section_of(rel):
     return None
 
 
-def build(rel):
+def build(rel, wp=False):
     up = "../" * rel.replace("\\", "/").count("/")
     here = section_of(rel)
     items = []
@@ -134,7 +149,7 @@ def build(rel):
         '<div class="vwe-row">%s</div>'
         '</nav><span id="vwe-content"></span><script type="text/javascript">%s</script>'
         '<!-- VWE-NAV END -->\n'
-        % (CSS, "".join(items), JS)
+        % (CSS + (WP_CSS if wp else ""), "".join(items), JS)
     )
     return html.encode("ascii")
 
@@ -179,12 +194,14 @@ for dirpath, dirnames, filenames in os.walk(ROOT):
                                     "a known orphan: %s" % (here, rel))
                 had = bool(BLOCK.search(raw))
                 new = BLOCK.sub(b"", raw, count=1)
+                wp = b"head_banner" in new
                 m = BODY.search(new)
-                new = new[:m.end()] + build(rel) + new[m.end():]
+                new = new[:m.end()] + build(rel, wp) + new[m.end():]
                 if not DRY:
                     with open(full, "wb") as fh:
                         fh.write(new)
-                reason = "replaced existing bar" if had else "bar added"
+                reason = ("replaced existing bar" if had else "bar added") + \
+                         (" + empty 256px banner shrunk to 40px" if wp else "")
         rows.append((rel, section_of(rel) or "-",
                      "listed" if rel in listed else ("orphan, not listed" if rel in ORPHANS else "-"),
                      reason))

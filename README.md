@@ -52,14 +52,14 @@ rhizomatically". Three things had stopped working.
 | Added a page at the end of node 5 for the three unplaced videos | `node5/pages/unplaced.html` |
 | Added one navigation item pointing at it | the 7 node 5 pages |
 | Added a link to node 1's own site map, which nothing linked to | the 23 node 1 pages with a footer row |
-| Added a contents bar to the top of every page | **112 pages**, listing 104 of them |
+| Added a one-line navigation bar to the top of every page | **112 pages** |
 | Added this README | |
 
 **Nothing else is touched.** No text was edited, no page was reorganised, no link other than those
 three was changed, and every `.swf` player is kept in place beside its page so the original
 construction is still legible.
 
-### The contents bar
+### The navigation bar
 
 Every page of the deposit carries its own node's internal menu, and nothing else. There is no way
 to get from node 2 to node 4 without going back to the splash page, and **the interchapter is
@@ -67,32 +67,26 @@ reachable from node 4 alone**: the splash page never links to it, so a reader wh
 node 1, 2, 3 or 5 has no sign that it exists. Reading the dissertation in the order it invites,
 "linearly or rhizomatically", meant losing your place constantly.
 
-The bar fixed to the top of every page has three rows. The first lists the splash page, the five
-nodes and the interchapter, each under Yergeau's own name for it, and marks the one you are on.
-The second lists the pages of that node, in his order and under his labels, and marks the page you
-are on. The third, labelled as such, holds the three things this edition added: the front matter
-PDF, the page of all twelve videos, and node 1's site map.
+The bar fixed to the top of every page is one line, 32 pixels tall. It holds the splash page, the
+five nodes and the interchapter, each marked when you are in it, then the three things this
+edition added: the front matter PDF, the page of all twelve videos, and node 1's site map. Hovering
+a node gives Yergeau's own name for it. It carries the words "added in this viewing edition" so
+that nothing in it can be mistaken for his.
 
-**Every label in the second row is anchor text Yergeau wrote**, taken from the deposit's own
-navigation. None of it is invented, shortened or tidied, down to the punctuation. The order is his
-too, and the sources are listed in `nodepages.py`, page by page. Thin rules divide the rows into
-the groups his own menus make; the rules carry no meaning of mine. Where his labels are bare
-numbers, as in node 1, the section name above them is his.
+It lists nodes and not pages, because each of his pages already carries his menu for its own node.
+A first version listed the pages too, and at three lines deep it took too much of the screen.
 
-His own materials disagree about order in three places, and the file records each rather than
-settling it. Node 1's site map, the page whose job is to state the node's contents, runs
+`nodepages.py` keeps the contents of every node, in Yergeau's order and under the anchor text he
+wrote, page by page with its source. Nothing in it is printed any more, but `build-navbar.py`
+still reads it to check the folder, and it is the record of three places where his own materials
+disagree about order. Node 1's site map, the page whose job is to state the node's contents, runs
 Introduction, Design, Axiology; the navigation bar on each of its pages runs Introduction,
 Axiology, Design. Node 5's menu appears on six of its seven pages without "profession", which only
 `prof.html` lists, after classroom. In the interchapter, the four section images caption
 `spectrumizing.html` as "spectrumizing" while the navigation bar captions the same page
-"composing". The bar follows the site map, places profession where `prof.html` places it, and uses
-the image caption.
+"composing". The file states each and settles none.
 
-The second row lists 104 pages. The eight that nothing in the deposit links to are left off it,
-for the same reason the three unplaced videos were not inserted into Yergeau's pages: a contents
-list would give them a place the deposit does not. They keep their bar and stay reachable.
-
-It is one self-contained block inserted immediately after each page's `<body>` tag, holding its
+The bar is one self-contained block inserted immediately after each page's `<body>` tag, holding its
 own styles and nothing shared, so no stylesheet of Yergeau's is edited or overridden and the pages
 still work opened straight from disk. Cut that block out and all 112 pages are byte-for-byte the
 file that was deposited. The block is pure ASCII, which matters because the deposit mixes
@@ -106,10 +100,10 @@ bar's height to each one, keeping the original value so that resizing the window
 than accumulates. Without JavaScript the first kind still reads correctly and the second kind
 loses about 90 pixels at the top of the page.
 
-`build-navbar.py` writes the bar and `nodepages.py` holds the contents of each node. Running the
-script again over this folder replaces the block it finds rather than adding a second one, and it
-refuses to run if any listed page is missing, listed twice, listed under the wrong node, or if a
-page turns up in a node that is neither in the contents nor one of the eight known orphans.
+`build-navbar.py` writes the bar. Running it again over this folder replaces the block it finds
+rather than adding a second one, and it refuses to run if any page `nodepages.py` lists is
+missing, listed twice or filed under the wrong node, or if a page turns up in a node that is
+neither in that file nor one of the eight known orphans.
 
 ### How the videos were matched to their players
 
@@ -206,9 +200,10 @@ unmodified; this is a copy. The build is reproducible: the script walks the arch
 block with a `<video>` whose width is taken from the Flash embed it replaces, and rewrites the
 three absolute links as relative ones.
 
-The contents bar was added on 29 November 2026 by `build-navbar.py`, in a second pass over the
-folder. Each of the 112 pages it touched was checked afterwards against the commit before it, and
-every one is identical once the inserted block is removed.
+The navigation bar was added on 29 November 2026 by `build-navbar.py`, in a second pass over the
+folder, and cut back to one line on 30 November 2026. Each of the 112 pages it touched is checked
+after every run against the commit before any bar existed, and every one is identical once the
+inserted block is removed.
 
 A close reading of the dissertation, written before this edition was built, is kept separately at
 `K:\OneDrive\UNM\Dissertation\YERGEAU_2011_DisablingComposition_webtext_read_2026-11-28.md`.

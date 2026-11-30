@@ -3,11 +3,15 @@
 # Byte-level: the pages are a mix of encodings, so nothing is transcoded. The
 # inserted block is pure ASCII. Idempotent: an existing block is replaced.
 #
-# Three rows:
-#   1  the splash page, the five nodes and the interchapter, current one marked
-#   2  the pages of the node you are in, in Yergeau's order with his labels,
-#      current page marked  (see nodepages.py)
-#   3  the three things this edition added
+# One row, one line tall: the splash page, the five nodes and the interchapter,
+# with the current one marked, then the three things this edition added.
+# Yergeau's own name for each node is kept as the link's title attribute rather
+# than printed, so the bar costs the page a single line.
+#
+# nodepages.py is still read, but only to check the folder: it holds the
+# contents of each node in Yergeau's order, and the build refuses to run if a
+# page it lists is missing, listed twice or filed under another node, or if a
+# page turns up in a node that is neither listed nor a known orphan.
 #
 # Two layout families in the deposit:
 #   flow     (node 1, node 2, node 4, interchapter, splash) - body padding moves them
@@ -27,10 +31,10 @@ BODY = re.compile(rb"<body\b[^>]*>", re.I)
 BLOCK = re.compile(rb"<!--\s*VWE-NAV START\b.*?<!--\s*VWE-NAV END\s*-->\n?", re.S)
 REFRESH = re.compile(rb"http-equiv\s*=\s*[\"']?refresh", re.I)
 
-H = 118  # fallback bar height, used before the script runs
+H = 30  # fallback bar height, used before the script runs
 
 SPINE = [
-    ("home", "index.html", "home", "splash page"),
+    ("home", "index.html", "home", "the splash page"),
     ("n1", "node1/entry_into_the_domain_of_symbols/introduction.html", "node 1", "entry into the domain of symbols"),
     ("n2", "node2/index.html", "node 2", "synaesthesia"),
     ("n3", "node3/index.html", "node 3", "audience, usability &amp; accessibility"),
@@ -39,50 +43,38 @@ SPINE = [
     ("n5", "node5/index.html", "node 5", "disabling composition"),
 ]
 EXTRAS = [
-    ("contents.pdf", "front matter + bibliography + appendices (PDF)"),
-    ("videos.html", "all twelve videos"),
-    ("node1/entry_into_the_domain_of_symbols/map.html", "node 1 site map"),
+    ("contents.pdf", "front matter (PDF)",
+     "the deposited PDF: front matter, bibliography and appendices"),
+    ("videos.html", "videos", "all twelve videos on one page, added by this edition"),
+    ("node1/entry_into_the_domain_of_symbols/map.html", "node 1 site map",
+     "Yergeau's own site map for node 1, which nothing in the deposit linked to"),
 ]
 
 CSS = """
 html body{padding-top:HHpx}
 [id]{scroll-margin-top:HHpx}
 #vwe-nav{position:fixed;top:0;left:0;right:0;z-index:2147483000;background:#232323;
- border-bottom:3px solid #8a8a8a;box-shadow:0 2px 6px rgba(0,0,0,.45);
- font:13px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
- color:#e8e8e8;text-align:left;padding:7px 10px 6px;box-sizing:border-box}
+ border-bottom:2px solid #8a8a8a;box-shadow:0 1px 4px rgba(0,0,0,.4);
+ font:13px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+ color:#e8e8e8;text-align:left;padding:3px 8px;box-sizing:border-box}
 #vwe-nav *{box-sizing:border-box;float:none}
-#vwe-nav .vwe-row{display:-webkit-box;display:flex;-webkit-box-align:stretch;align-items:stretch;
- -ms-flex-wrap:wrap;flex-wrap:wrap}
-#vwe-nav a.vwe-i,#vwe-nav span.vwe-i{display:block;padding:4px 10px 5px;margin:0 2px 2px 0;
- text-decoration:none;color:#e8e8e8;border-radius:3px;border:1px solid transparent;background:none}
+#vwe-nav .vwe-row{display:-webkit-box;display:flex;-ms-flex-wrap:wrap;flex-wrap:wrap;
+ -webkit-box-align:center;align-items:center}
+#vwe-nav a.vwe-i,#vwe-nav span.vwe-i{display:block;padding:2px 7px 3px;margin:0 1px;
+ text-decoration:none;color:#e8e8e8;border-radius:3px;border:1px solid transparent;
+ white-space:nowrap;font-weight:700;background:none}
 #vwe-nav a.vwe-i:hover{background:#3d3d3d;border-color:#6f6f6f}
-#vwe-nav a:focus{outline:3px solid #ffd54a;outline-offset:1px}
-#vwe-nav .vwe-k{display:block;font-weight:700;letter-spacing:.02em;white-space:nowrap;font-size:13px}
-#vwe-nav .vwe-n{display:block;font-size:11px;color:#b4b4b4;white-space:nowrap;font-weight:400}
-#vwe-nav a.vwe-i:hover .vwe-n{color:#dcdcdc}
+#vwe-nav a:focus{outline:2px solid #ffd54a;outline-offset:1px}
 #vwe-nav span.vwe-i.vwe-here{background:#f2f2f2;color:#1a1a1a;border-color:#f2f2f2}
-#vwe-nav span.vwe-i.vwe-here .vwe-n{color:#4a4a4a}
-#vwe-nav .vwe-sep{border-left:1px solid #585858;margin:2px 8px 2px 6px;padding:0}
-#vwe-nav .vwe-inside{margin-top:5px;padding-top:5px;border-top:1px solid #3a3a3a;
- display:-webkit-box;display:flex;-ms-flex-wrap:wrap;flex-wrap:wrap;
- -webkit-box-align:baseline;align-items:baseline}
-#vwe-nav .vwe-cap{color:#9a9a9a;font-size:11px;text-transform:uppercase;letter-spacing:.06em;
- padding:2px 4px 2px 0;white-space:nowrap}
-#vwe-nav a.vwe-p,#vwe-nav span.vwe-p{display:block;font-size:12px;padding:2px 7px 3px;
- margin:0 1px 2px 0;text-decoration:none;color:#d2d2d2;border-radius:3px;
- border:1px solid transparent;white-space:nowrap;background:none}
-#vwe-nav a.vwe-p:hover{background:#3d3d3d;border-color:#6f6f6f;color:#fff}
-#vwe-nav span.vwe-p.vwe-phere{background:#ffd54a;color:#1a1a1a;border-color:#ffd54a;font-weight:700}
-#vwe-nav .vwe-gsep{border-left:1px solid #4a4a4a;margin:1px 7px 1px 5px;-ms-flex-item-align:stretch;
- align-self:stretch}
-#vwe-nav .vwe-row2{margin-top:5px;padding-top:5px;border-top:1px solid #3a3a3a;font-size:12px}
-#vwe-nav .vwe-row2 a{color:#cfcfcf;text-decoration:underline;margin-right:14px;background:none}
-#vwe-nav .vwe-row2 a:hover{color:#fff}
-#vwe-nav .vwe-tag{color:#8c8c8c;font-size:11px;font-style:italic}
+#vwe-nav .vwe-sep{border-left:1px solid #585858;margin:0 6px;padding:0;height:15px}
+#vwe-nav a.vwe-x{display:block;font-size:11px;padding:3px 5px 2px;margin:0 1px;
+ color:#c2c2c2;text-decoration:underline;white-space:nowrap;background:none}
+#vwe-nav a.vwe-x:hover{color:#fff}
+#vwe-nav .vwe-tag{font-size:10px;color:#8c8c8c;font-style:italic;white-space:nowrap;
+ padding:3px 4px 2px 6px}
 #vwe-nav .vwe-skip{position:absolute;left:-9999px}
 #vwe-nav .vwe-skip:focus{position:static;left:auto;display:inline-block;background:#ffd54a;
- color:#1a1a1a;padding:3px 8px;margin-bottom:4px;text-decoration:none;border-radius:3px}
+ color:#1a1a1a;padding:2px 7px;text-decoration:none;border-radius:3px}
 @media print{#vwe-nav{display:none}html body{padding-top:0}}
 """
 CSS = "".join(line.strip() for line in CSS.strip().splitlines()).replace("HHpx", str(H) + "px")
@@ -115,25 +107,6 @@ def section_of(rel):
     return None
 
 
-def inside_row(rel, here, up):
-    """Row 2: the pages of the node this page belongs to."""
-    groups = NODE_PAGES.get(here)
-    if not groups:
-        return ""
-    out = []
-    for gi, (caption, pages) in enumerate(groups):
-        if gi:
-            out.append('<span class="vwe-gsep"></span>')
-        if caption:
-            out.append('<span class="vwe-cap">%s</span>' % caption)
-        for label, href in pages:
-            if href == rel:
-                out.append('<span class="vwe-p vwe-phere" aria-current="page">%s</span>' % label)
-            else:
-                out.append('<a class="vwe-p" href="%s%s">%s</a>' % (up, href, label))
-    return '<div class="vwe-inside">%s</div>' % "".join(out)
-
-
 def build(rel):
     up = "../" * rel.replace("\\", "/").count("/")
     here = section_of(rel)
@@ -142,31 +115,31 @@ def build(rel):
         if key == "n5":
             items.append('<span class="vwe-sep"></span>')
         if key == here:
-            items.append('<span class="vwe-i vwe-here" aria-current="true">'
-                         '<span class="vwe-k">%s</span><span class="vwe-n">%s</span></span>'
-                         % (label, name))
+            items.append('<span class="vwe-i vwe-here" aria-current="true" title="%s">%s</span>'
+                         % (name, label))
         else:
-            items.append('<a class="vwe-i" href="%s%s"><span class="vwe-k">%s</span>'
-                         '<span class="vwe-n">%s</span></a>' % (up, target, label, name))
+            items.append('<a class="vwe-i" href="%s%s" title="%s">%s</a>'
+                         % (up, target, name, label))
         if key == "home":
             items.append('<span class="vwe-sep"></span>')
-    extras = "".join('<a href="%s%s">%s</a>' % (up, t, lab) for t, lab in EXTRAS)
+    items.append('<span class="vwe-sep"></span>')
+    for target, label, name in EXTRAS:
+        items.append('<a class="vwe-x" href="%s%s" title="%s">%s</a>' % (up, target, name, label))
+    items.append('<span class="vwe-tag">added in this viewing edition</span>')
     html = (
         '<!-- VWE-NAV START : added by the viewing edition, not part of the 2011 deposit -->'
         '<style type="text/css">%s</style>'
         '<nav id="vwe-nav" aria-label="Dissertation contents">'
         '<a class="vwe-skip" href="#vwe-content">skip to the page</a>'
         '<div class="vwe-row">%s</div>'
-        '%s'
-        '<div class="vwe-row2">%s<span class="vwe-tag">navigation added in this viewing edition</span></div>'
         '</nav><span id="vwe-content"></span><script type="text/javascript">%s</script>'
         '<!-- VWE-NAV END -->\n'
-        % (CSS, "".join(items), inside_row(rel, here, up), extras, JS)
+        % (CSS, "".join(items), JS)
     )
     return html.encode("ascii")
 
 
-# ---- checks on the data before anything is written -------------------------
+# ---- checks on the folder before anything is written -----------------------
 problems = []
 listed = {}
 for key, groups in NODE_PAGES.items():
@@ -220,13 +193,13 @@ for dirpath, dirnames, filenames in os.walk(ROOT):
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "navbar_report.csv")
 with open(out, "w", newline="", encoding="utf-8") as fh:
     w = csv.writer(fh)
-    w.writerow(["FILE", "SECTION", "IN CONTENTS ROW", "ACTION"])
+    w.writerow(["FILE", "SECTION", "IN NODEPAGES CONTENTS", "ACTION"])
     w.writerows(rows)
 
 print(("DRY RUN" if DRY else "WROTE") + "  html files seen: %d" % len(rows))
 for k in sorted(stats):
     print("  %-48s %3d" % (k, stats[k]))
-print("  %-48s %3d" % ("pages listed in a contents row", len(listed)))
+print("  %-48s %3d" % ("pages in nodepages contents", len(listed)))
 print("  %-48s %3d" % ("orphans deliberately not listed", len(ORPHANS)))
 print("problems: %d" % len(problems))
 for p in problems:

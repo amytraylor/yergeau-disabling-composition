@@ -6,7 +6,16 @@
 #
 # Each node is a list of groups; a group is (caption or None, [(label, href), ...]).
 # A caption is used only where his own labels are bare numbers (node 1).
-# Groups are drawn with a thin rule between them and carry no meaning of mine.
+# The grouping is the grouping his own menus make, and carries no meaning of mine.
+#
+# From 30 November 2026 none of this is printed into the page. The navigation
+# bar lists the nodes and nothing else, because a per-node contents row made it
+# three lines tall and every page already carries his own menu for its node.
+# build-navbar.py still reads this file to check the folder: it refuses to run
+# if a page listed here is missing, listed twice or filed under another node, or
+# if a page turns up in a node that is neither listed here nor a known orphan.
+# It is also the record of his order and of the three places his own materials
+# disagree about it.
 #
 # Order sources, page by page:
 #   node 1        map.html, "Navigating this node". His iWeb navbar on each page

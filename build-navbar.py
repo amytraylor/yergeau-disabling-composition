@@ -1,6 +1,13 @@
-# Inject a fixed top-level navigation bar into every page of the viewing edition.
+# Inject a fixed navigation bar into every page of the viewing edition.
+#
 # Byte-level: the pages are a mix of encodings, so nothing is transcoded. The
 # inserted block is pure ASCII. Idempotent: an existing block is replaced.
+#
+# Three rows:
+#   1  the splash page, the five nodes and the interchapter, current one marked
+#   2  the pages of the node you are in, in Yergeau's order with his labels,
+#      current page marked  (see nodepages.py)
+#   3  the three things this edition added
 #
 # Two layout families in the deposit:
 #   flow     (node 1, node 2, node 4, interchapter, splash) - body padding moves them
@@ -10,6 +17,9 @@
 #            data-vwe-top so a resize recomputes instead of accumulating.
 import os, re, sys, csv
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from nodepages import NODE_PAGES, ORPHANS
+
 ROOT = sys.argv[1]
 DRY = "--write" not in sys.argv
 
@@ -17,7 +27,7 @@ BODY = re.compile(rb"<body\b[^>]*>", re.I)
 BLOCK = re.compile(rb"<!--\s*VWE-NAV START\b.*?<!--\s*VWE-NAV END\s*-->\n?", re.S)
 REFRESH = re.compile(rb"http-equiv\s*=\s*[\"']?refresh", re.I)
 
-H = 88  # fallback bar height, used before the script runs
+H = 118  # fallback bar height, used before the script runs
 
 SPINE = [
     ("home", "index.html", "home", "splash page"),
@@ -54,6 +64,18 @@ html body{padding-top:HHpx}
 #vwe-nav span.vwe-i.vwe-here{background:#f2f2f2;color:#1a1a1a;border-color:#f2f2f2}
 #vwe-nav span.vwe-i.vwe-here .vwe-n{color:#4a4a4a}
 #vwe-nav .vwe-sep{border-left:1px solid #585858;margin:2px 8px 2px 6px;padding:0}
+#vwe-nav .vwe-inside{margin-top:5px;padding-top:5px;border-top:1px solid #3a3a3a;
+ display:-webkit-box;display:flex;-ms-flex-wrap:wrap;flex-wrap:wrap;
+ -webkit-box-align:baseline;align-items:baseline}
+#vwe-nav .vwe-cap{color:#9a9a9a;font-size:11px;text-transform:uppercase;letter-spacing:.06em;
+ padding:2px 4px 2px 0;white-space:nowrap}
+#vwe-nav a.vwe-p,#vwe-nav span.vwe-p{display:block;font-size:12px;padding:2px 7px 3px;
+ margin:0 1px 2px 0;text-decoration:none;color:#d2d2d2;border-radius:3px;
+ border:1px solid transparent;white-space:nowrap;background:none}
+#vwe-nav a.vwe-p:hover{background:#3d3d3d;border-color:#6f6f6f;color:#fff}
+#vwe-nav span.vwe-p.vwe-phere{background:#ffd54a;color:#1a1a1a;border-color:#ffd54a;font-weight:700}
+#vwe-nav .vwe-gsep{border-left:1px solid #4a4a4a;margin:1px 7px 1px 5px;-ms-flex-item-align:stretch;
+ align-self:stretch}
 #vwe-nav .vwe-row2{margin-top:5px;padding-top:5px;border-top:1px solid #3a3a3a;font-size:12px}
 #vwe-nav .vwe-row2 a{color:#cfcfcf;text-decoration:underline;margin-right:14px;background:none}
 #vwe-nav .vwe-row2 a:hover{color:#fff}
@@ -93,6 +115,25 @@ def section_of(rel):
     return None
 
 
+def inside_row(rel, here, up):
+    """Row 2: the pages of the node this page belongs to."""
+    groups = NODE_PAGES.get(here)
+    if not groups:
+        return ""
+    out = []
+    for gi, (caption, pages) in enumerate(groups):
+        if gi:
+            out.append('<span class="vwe-gsep"></span>')
+        if caption:
+            out.append('<span class="vwe-cap">%s</span>' % caption)
+        for label, href in pages:
+            if href == rel:
+                out.append('<span class="vwe-p vwe-phere" aria-current="page">%s</span>' % label)
+            else:
+                out.append('<a class="vwe-p" href="%s%s">%s</a>' % (up, href, label))
+    return '<div class="vwe-inside">%s</div>' % "".join(out)
+
+
 def build(rel):
     up = "../" * rel.replace("\\", "/").count("/")
     here = section_of(rel)
@@ -101,7 +142,7 @@ def build(rel):
         if key == "n5":
             items.append('<span class="vwe-sep"></span>')
         if key == here:
-            items.append('<span class="vwe-i vwe-here" aria-current="page">'
+            items.append('<span class="vwe-i vwe-here" aria-current="true">'
                          '<span class="vwe-k">%s</span><span class="vwe-n">%s</span></span>'
                          % (label, name))
         else:
@@ -116,12 +157,29 @@ def build(rel):
         '<nav id="vwe-nav" aria-label="Dissertation contents">'
         '<a class="vwe-skip" href="#vwe-content">skip to the page</a>'
         '<div class="vwe-row">%s</div>'
+        '%s'
         '<div class="vwe-row2">%s<span class="vwe-tag">navigation added in this viewing edition</span></div>'
         '</nav><span id="vwe-content"></span><script type="text/javascript">%s</script>'
-        '<!-- VWE-NAV END -->\n' % (CSS, "".join(items), extras, JS)
+        '<!-- VWE-NAV END -->\n'
+        % (CSS, "".join(items), inside_row(rel, here, up), extras, JS)
     )
     return html.encode("ascii")
 
+
+# ---- checks on the data before anything is written -------------------------
+problems = []
+listed = {}
+for key, groups in NODE_PAGES.items():
+    for caption, pages in groups:
+        for label, href in pages:
+            if not os.path.exists(os.path.join(ROOT, href)):
+                problems.append("listed page does not exist: " + href)
+            if href in listed:
+                problems.append("listed twice: " + href)
+            listed[href] = key
+            if section_of(href) != key:
+                problems.append("listed under %s but lives in %s: %s"
+                                % (key, section_of(href), href))
 
 rows, stats = [], {}
 for dirpath, dirnames, filenames in os.walk(ROOT):
@@ -142,6 +200,10 @@ for dirpath, dirnames, filenames in os.walk(ROOT):
             elif not BODY.search(raw):
                 reason = "skip: no <body> tag"
             else:
+                here = section_of(rel)
+                if here in NODE_PAGES and rel not in listed and rel not in ORPHANS:
+                    problems.append("page in %s is in no contents group and is not "
+                                    "a known orphan: %s" % (here, rel))
                 had = bool(BLOCK.search(raw))
                 new = BLOCK.sub(b"", raw, count=1)
                 m = BODY.search(new)
@@ -150,15 +212,23 @@ for dirpath, dirnames, filenames in os.walk(ROOT):
                     with open(full, "wb") as fh:
                         fh.write(new)
                 reason = "replaced existing bar" if had else "bar added"
-        rows.append((rel, section_of(rel) or "-", reason))
+        rows.append((rel, section_of(rel) or "-",
+                     "listed" if rel in listed else ("orphan, not listed" if rel in ORPHANS else "-"),
+                     reason))
         stats[reason] = stats.get(reason, 0) + 1
 
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "navbar_report.csv")
 with open(out, "w", newline="", encoding="utf-8") as fh:
     w = csv.writer(fh)
-    w.writerow(["FILE", "SECTION", "ACTION"])
+    w.writerow(["FILE", "SECTION", "IN CONTENTS ROW", "ACTION"])
     w.writerows(rows)
+
 print(("DRY RUN" if DRY else "WROTE") + "  html files seen: %d" % len(rows))
 for k in sorted(stats):
     print("  %-48s %3d" % (k, stats[k]))
+print("  %-48s %3d" % ("pages listed in a contents row", len(listed)))
+print("  %-48s %3d" % ("orphans deliberately not listed", len(ORPHANS)))
+print("problems: %d" % len(problems))
+for p in problems:
+    print("   ! " + p)
 print("report: " + out)

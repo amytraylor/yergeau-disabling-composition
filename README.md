@@ -52,11 +52,42 @@ rhizomatically". Three things had stopped working.
 | Added a page at the end of node 5 for the three unplaced videos | `node5/pages/unplaced.html` |
 | Added one navigation item pointing at it | the 7 node 5 pages |
 | Added a link to node 1's own site map, which nothing linked to | the 23 node 1 pages with a footer row |
+| Added a contents bar to the top of every page | **112 pages** |
 | Added this README | |
 
 **Nothing else is touched.** No text was edited, no page was reorganised, no link other than those
 three was changed, and every `.swf` player is kept in place beside its page so the original
 construction is still legible.
+
+### The contents bar
+
+Every page of the deposit carries its own node's internal menu, and nothing else. There is no way
+to get from node 2 to node 4 without going back to the splash page, and **the interchapter is
+reachable from node 4 alone**: the splash page never links to it, so a reader who enters at
+node 1, 2, 3 or 5 has no sign that it exists. Reading the dissertation in the order it invites,
+"linearly or rhizomatically", meant losing your place constantly.
+
+The bar fixed to the top of every page lists the splash page, the five nodes and the interchapter,
+each under Yergeau's own name for it, and marks the one you are on. Below it, on a separate line
+and labelled as such, are the three things this edition added: the front matter PDF, the page of
+all twelve videos, and node 1's site map.
+
+It is one self-contained block inserted immediately after each page's `<body>` tag, holding its
+own styles and nothing shared, so no stylesheet of Yergeau's is edited or overridden and the pages
+still work opened straight from disk. Cut that block out and all 112 pages are byte-for-byte the
+file that was deposited. The block is pure ASCII, which matters because the deposit mixes
+character encodings and nothing here re-encodes a page.
+
+Two layout families needed different handling, and the block carries a short script that tells
+them apart at load. Node 1, node 2, node 4, the interchapter and the splash page lay out in normal
+flow, so a top padding on `body` moves the page down clear of the bar. Node 3 and node 5 position
+every top-level division absolutely, which ignores padding entirely; for those the script adds the
+bar's height to each one, keeping the original value so that resizing the window recomputes rather
+than accumulates. Without JavaScript the first kind still reads correctly and the second kind
+loses about 90 pixels at the top of the page.
+
+`build-navbar.py` is the script that writes the bar. It can be run again over this folder at any
+time: it replaces the block it finds rather than adding a second one.
 
 ### How the videos were matched to their players
 
@@ -152,6 +183,10 @@ unmodified; this is a copy. The build is reproducible: the script walks the arch
 `.flv` files and Mac resource forks, copies the converted MP4s into `video/`, replaces each Flash
 block with a `<video>` whose width is taken from the Flash embed it replaces, and rewrites the
 three absolute links as relative ones.
+
+The contents bar was added on 29 November 2026 by `build-navbar.py`, in a second pass over the
+folder. Each of the 112 pages it touched was checked afterwards against the commit before it, and
+every one is identical once the inserted block is removed.
 
 A close reading of the dissertation, written before this edition was built, is kept separately at
 `K:\OneDrive\UNM\Dissertation\YERGEAU_2011_DisablingComposition_webtext_read_2026-11-28.md`.
